@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ur-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Just for MY PAGLUU ♡</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap">
+<style>
+:root{--plum:#2a0a2e;--plum2:#4a1248;--pink:#f7a8c4;--blush:#ffe4ee;--gold:#e8c37a;
+--script:'Great Vibes','Segoe Script',cursive;--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{background:radial-gradient(circle at 50% 0,#6d1d5c,var(--plum2) 35%,var(--plum) 75%) fixed;color:var(--blush);font-family:var(--serif);font-size:20px;line-height:1.65;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+main{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:28px 18px 40px}
+.page{width:100%;max-width:520px;text-align:center;animation:in .9s ease both}
+@keyframes in{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
+h1,h2{font-family:var(--script);font-weight:400;color:var(--gold);line-height:1.25;text-shadow:0 0 22px #e8c37a55}
+h1{font-size:clamp(42px,12vw,66px)}h2{font-size:clamp(36px,10vw,50px);margin-bottom:14px}
+.card{background:linear-gradient(160deg,#ffffff14,#ffffff08);border:1px solid #e8c37a88;border-radius:22px;padding:28px 22px;box-shadow:0 18px 50px #0007,inset 0 0 0 5px #e8c37a14}
+.letter{text-align:left}.letter p{margin-bottom:14px}.sign{text-align:right;font-family:var(--script);font-size:32px;color:var(--pink)}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
+.btn{margin-top:26px;background:linear-gradient(120deg,#f3d99b,var(--gold),#c99a4a);color:var(--plum);font-weight:700;border-radius:99px;padding:13px 34px;box-shadow:0 8px 24px #e8c37a55}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.count{margin-top:14px;font-size:15px;color:var(--pink)}
+/* gift */
+#gift{display:block;margin:54px auto 0;width:200px}
+.box{position:relative;width:170px;height:170px;margin:auto;animation:bob 2.2s ease-in-out infinite}
+.base{position:absolute;bottom:0;left:10px;width:150px;height:115px;border-radius:6px 6px 16px 16px;background:linear-gradient(90deg,#e0628f,var(--pink),#d2517f)}
+.lid{position:absolute;top:30px;left:0;width:170px;height:36px;border-radius:8px;background:linear-gradient(90deg,#f08ab0,#ffc2d8,#e56b98);box-shadow:0 6px 10px #0004;z-index:2;transition:.7s cubic-bezier(.3,1.6,.5,1)}
+.base:after,.lid:after{content:"";position:absolute;left:calc(50% - 13px);top:0;bottom:0;width:26px;background:linear-gradient(90deg,#c99a4a,#ffe3a6,#c99a4a)}
+.bow{position:absolute;top:-30px;left:calc(50% - 45px);width:90px;height:32px}
+.bow i{position:absolute;width:46px;height:30px;border:8px solid var(--gold);border-radius:50% 50% 8px 50%;transform:rotate(18deg);left:0}
+.bow i+i{left:44px;transform:rotate(-18deg) scaleX(-1)}
+.open .lid{transform:translate(40px,-110px) rotate(28deg)}
+.open{animation:none}
+@keyframes bob{50%{transform:translateY(-10px) rotate(2deg)}}
+.tap{display:block;margin-top:22px;color:var(--gold);letter-spacing:.08em;animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+/* photos */
+.frame{padding:12px 12px 16px;background:linear-gradient(135deg,#fff3d1,#c99a4a 30%,#ffe8b0 55%,#b8873a);border-radius:14px;box-shadow:0 20px 45px #0008;transform:rotate(-1.6deg);max-width:360px;margin:auto}
+.photo{aspect-ratio:4/5;background:var(--blush);border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--plum2);position:relative}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.caption{font-style:italic;font-size:22px;margin-top:22px}
+/* reveal cards */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.tile{min-height:104px;padding:12px 8px;border:1px solid #e8c37a88;border-radius:16px;background:#f7a8c41f;font-size:19px;line-height:1.35;transition:.3s}
+.tile.on{background:linear-gradient(150deg,var(--blush),var(--pink));color:var(--plum)}
+.wide{grid-column:1/-1;min-height:74px}
+.final{font-size:clamp(46px,14vw,76px)}
+.msg{width:fit-content;max-width:82%;margin:8px auto 8px 0;padding:9px 14px;border-radius:18px 18px 18px 4px;background:var(--blush);color:var(--plum);text-align:left}
+.msg.me{margin:8px 0 8px auto;border-radius:18px 18px 4px 18px;background:var(--gold)}
+.heart{font-size:64px;color:var(--pink);animation:beat 1.2s infinite;line-height:1.3}
+@keyframes beat{15%{transform:scale(1.22)}30%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main id="app" aria-live="polite"></main>
+<script>
+/* ========== YAHAN SE SAARA TEXT BADAL SAKTE HAIN ========== */
+/* ===== APNI CHAT YAHAN LIKHEIN =====
+   Har message alag line par, aakhir mein comma.
+   "me" = aap, "her" = Rumii. Misaal (// hata kar likhein):
+   ["me","Baby, khana khaya?"],
+   ["her","Ji, aap ne?"],
+*/
+const CHAT=[
+
+];
+
+const PAGES=[
+ {
+  "type": "letter",
+  "title": "Happy Birthday, Baby 🫀🫶🏻",
+  "body": [
+   "Meri pyari si Begum jii, mere jannnuu, meri baby, Happy Birthday! ♥️🫠",
+   "Aaj hamara bohat special din hai, to aaj aap ke saare nakhre qabool. Balkay aaj to nakhre zaroor kijiye ga, main uthane ke liye baitha hoon. 🤭💋",
+   "Sach bataun baby? Aap hoti hain to sab acha lagta hai. Bas aap ka ek message aa jaye aur mera mood set. 🤌🏻🫂",
+   "Mere mohtarma, aaj khoob hansiye, cake khaiye, aur thora sa mujhe bhi yaad kar lijiye. 🌹🌷",
+   "Waise yaad to aap karti hi hain, mujhe pata hai. 💕💗"
+  ],
+  "sign": "Aap ka apna, sirf aap ka ♡ 💞💘"
+ },
+ {
+  "type": "letter",
+  "title": "Mera sukoon 💘🫀",
+  "body": [
+   "Suniye na, baby, ♾️♥️",
+   "Aap thori si ziddi hain, thori si nakhrewali, aur bohat saari pyari. Aur mujhe poora package chahiye. 🫠🤭",
+   "Mere zindagi, aap roothti hain to bhi cute lagti hain. Lekin zyada der mat roothiye ga, mera dil chhota sa hai. 💋🤌🏻",
+   "Mera sukoon, meri jaan, meri chhoti si duniya, bas aise hi hansti rahiye. 🫂🌹",
+   "Aur haan baby, khana time par khaya kijiye, Mdam. Yeh hukum nahi, request hai. Hukum dene ka haq to aap ka hai. 🌷💕"
+  ],
+  "sign": "Aap ka farmabardar ♡ 💗💞"
+ },
+ {
+  "type": "tiles",
+  "title": "Aap ke naam, mere dil se 💋🤌🏻",
+  "hint": "Har naam ko tap kijiye",
+  "items": [
+   [
+    "Baby",
+    "Aap meri sab se pyari 🫶🏻♾️"
+   ],
+   [
+    "Begum jii",
+    "Dil ki sultanat aap ki hai ♥️🫠"
+   ],
+   [
+    "Pagluu",
+    "Meri pyari si sharaarat 🤭💋"
+   ],
+   [
+    "Mere zindagi",
+    "Aap se har din roshan 🤌🏻🫂"
+   ],
+   [
+    "Mere jannnuu",
+    "Jaan se bhi pyari 🌹🌷"
+   ],
+   [
+    "Meree humsafar",
+    "Har raaste mein saath 💕💗"
+   ],
+   [
+    "Mera sukoon",
+    "Aap hain to sab theek 💞💘"
+   ],
+   [
+    "Mere mohtarma",
+    "Izzat aur mohabbat, dono 🫀🫶🏻"
+   ],
+   [
+    "Mdam",
+    "Ji, hukum kijiye! ♾️♥️"
+   ],
+   [
+    "Mere bachon ki mama",
+    "InshaAllah, hamara pyara sa kal 🫠🤭",
+    1
+   ]
+  ]
+ },
+ {
+  "type": "photo",
+  "n": 1,
+  "title": "Meri favourite 🌷💕",
+  "cap": "Uff baby, aap itni pyari? Thora rehem kijiye mere dil par. 🫂🌹"
+ },
+ {
+  "type": "photo",
+  "n": 2,
+  "title": "Meri Pagluu 💘🫀",
+  "cap": "Yeh wali smile meri hai, baby. Sambhal kar rakhiye ga. 💗💞"
+ },
+ {
+  "type": "photo",
+  "n": 3,
+  "title": "Mere zindagi ♥️🫠",
+  "cap": "Mere jannnuu, aap ko nazar na lage. MashaAllah! 🫶🏻♾️"
+ },
+ {
+  "type": "photo",
+  "n": 4,
+  "title": "Mere mohtarma 🤌🏻🫂",
+  "cap": "Mohtarma ka attitude to dekhiye. Haaye, main to fida. 🤭💋"
+ },
+ {
+  "type": "photo",
+  "n": 5,
+  "title": "Meree humsafar 💕💗",
+  "cap": "Meri baby, meri jaan, meri sab kuch. Bas. 🌹🌷"
+ },
+ {
+  "type": "tiles",
+  "title": "Aap ke liye duaein 🌷💕",
+  "hint": "Har dua ko khol kar Ameen kahiye",
+  "wide": 1,
+  "items": [
+   [
+    "Dua 1 🤲",
+    "Allah aap ko lambi, sehat wali aur khushiyon bhari zindagi de. Ameen. 💞💘"
+   ],
+   [
+    "Dua 2 🤲",
+    "Allah aap ke dil ki har nek khwahish poori kare. Ameen. 🫀🫶🏻"
+   ],
+   [
+    "Dua 3 🤲",
+    "Allah aap ko har gham, pareshani aur buri nazar se bachaye. Ameen. ♾️♥️"
+   ],
+   [
+    "Dua 4 🤲",
+    "Allah hamare parents ko salamat rakhe aur aap ko hamesha muskurata rakhe. Ameen. 🫠🤭"
+   ],
+   [
+    "Dua 5 🤲",
+    "Allah hamare rishte mein barkat de aur humein halal aur khair ke saath ek kare. Ameen. 💋🤌🏻"
+   ],
+   [
+    "Dua 6 🤲",
+    "Allah hamesha hamare pyar ko salamat rakhe, buri nazar se bachaye, humein parents banaye aur hamare darmiyan hamesha pyar rakhe. Ameen. 🫂🌹"
+   ]
+  ]
+ },
+ {
+  "type": "letter",
+  "title": "Hamare kal ke naam 🌹🌷",
+  "body": [
+   "Meree humsafar, meri baby, 💗💞",
+   "Aage bhi aise hi rahiye ga. Aap baatein sunaiye, main sunta rahunga. Kabhi kabhi sunne ki acting bhi kar lunga 😄 💘🫀",
+   "Chai aap banayein ya main, saath baith kar peeni hai. Ladai ho to bhi aakhir mein \"acha baba, sorry\" bolna hai, aur zyada tar main hi bolunga. 🫶🏻♾️",
+   "InshaAllah ek din hamara ghar hoga, meri Begum jii ka raaj hoga, aur mere bachon ki mama ke nakhre aur bhi zyada honge. ♥️🫠",
+   "Bas saath rahiye ga, mere jannnuu. Baqi sab hum mil kar dekh lenge. 🤭💋"
+  ],
+  "sign": "Hamesha aap ka ♡ 🤌🏻🫂"
+ },
+ {
+  "type": "final"
+ }
+];
+/* ========================================================== */
+
+if(CHAT.length)PAGES.splice(PAGES.length-2,0,{type:"chat"});
+
+const app=document.getElementById('app'),cv=document.getElementById('fx'),cx=cv.getContext('2d');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let parts=[],running=false,i=-1;
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
+const COL=['#f7a8c4','#ff7fab','#ffd1e1','#e8c37a','#c96bb0','#fff0f5'];
+const pick=a=>a[Math.random()*a.length|0],R=(a,b)=>a+Math.random()*(b-a);
+function burst(kind,n,x,y){
+ if(calm)return;
+ for(let k=0;k<n;k++){
+  const p={kind,c:pick(COL),r:R(7,kind==='flower'?22:14),a:R(0,6.3),s:R(-.06,.06),life:R(110,220)};
+  if(kind==='rain'){p.kind='flower';p.x=R(0,cv.width);p.y=R(-cv.height,0);p.vx=R(-.6,.6);p.vy=R(1.5,3.5);p.g=0;p.life=600}
+  else{const d=R(0,6.3),v=R(2,11);p.x=x;p.y=y;p.vx=Math.cos(d)*v;p.vy=Math.sin(d)*v-3;p.g=.12}
+  parts.push(p)}
+ if(!running){running=true;requestAnimationFrame(tick)}
+}
+function draw(p){
+ cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.globalAlpha=Math.min(1,p.life/50);cx.fillStyle=p.c;
+ const r=p.r;
+ if(p.kind==='flower'){for(let k=0;k<5;k++){cx.rotate(1.2566);cx.beginPath();cx.ellipse(0,-r*.55,r*.38,r*.6,0,0,7);cx.fill()}
+  cx.fillStyle='#ffd36b';cx.beginPath();cx.arc(0,0,r*.27,0,7);cx.fill()}
+ else if(p.kind==='heart'){cx.beginPath();cx.moveTo(0,r*.8);cx.bezierCurveTo(-r*1.4,-r*.2,-r*.6,-r*1.1,0,-r*.35);cx.bezierCurveTo(r*.6,-r*1.1,r*1.4,-r*.2,0,r*.8);cx.fill()}
+ else{cx.fillStyle='#ffe3a6';cx.beginPath();for(let k=0;k<8;k++){const q=k%2?r*.2:r*.8;cx.lineTo(Math.cos(k*.785)*q,Math.sin(k*.785)*q)}cx.fill()}
+ cx.restore()
+}
+function tick(){
+ cx.clearRect(0,0,cv.width,cv.height);
+ parts=parts.filter(p=>{p.vy+=p.g;p.vx*=.985;if(p.g&&p.vy>3)p.vy=3;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;p.life--;draw(p);return p.life>0&&p.y<cv.height+40});
+ if(parts.length)requestAnimationFrame(tick);else{running=false;cx.clearRect(0,0,cv.width,cv.height)}
+}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function button(label,fn){const b=el('button','btn',label);b.type='button';b.onclick=fn;return b}
+
+function start(){
+ i=-1;app.innerHTML='';const s=el('section','page');
+ s.append(el('h1','','Just for MY PAGLUU ♡'));
+ const g=el('button');g.id='gift';g.type='button';
+ g.innerHTML='<div class="box"><div class="lid"><div class="bow"><i></i><i></i></div></div><div class="base"></div></div><span class="tap">Click here</span>';
+ g.onclick=()=>{g.disabled=true;g.firstChild.classList.add('open');
+  const r=g.getBoundingClientRect();burst('flower',160,r.left+r.width/2,r.top+60);burst('rain',90);
+  setTimeout(next,calm?200:2400)};
+ s.append(g);app.append(s);scrollTo(0,0)
+}
+function next(){
+ i++;const p=PAGES[i];app.innerHTML='';const s=el('section','page');
+ if(p.type==='letter'){
+  const c=el('div','card letter');c.append(el('h2','',p.title));p.body.forEach(t=>c.append(el('p','',t)));c.append(el('div','sign',p.sign));s.append(c)}
+ if(p.type==='tiles'){
+  s.append(el('h2','',p.title),el('p','',p.hint));const g=el('div','grid');
+  p.items.forEach(([front,back,w])=>{const t=el('button','tile'+(p.wide||w?' wide':''),front);t.type='button';t.setAttribute('aria-pressed','false');
+   t.onclick=()=>{const on=t.classList.toggle('on');t.textContent=on?back:front;t.setAttribute('aria-pressed',on);
+    if(on){const r=t.getBoundingClientRect();burst(p.wide?'spark':'heart',22,r.left+r.width/2,r.top+r.height/2)}};g.append(t)});
+  s.append(g)}
+ if(p.type==='chat'){
+  s.append(el('h2','','Hamari baatein'));const c=el('div','card');CHAT.forEach(([w,t])=>c.append(el('div','msg'+(w==='me'?' me':''),t)));s.append(c)}
+ if(p.type==='photo'){
+  s.append(el('h2','',p.title));const f=el('div','frame'),ph=el('div','photo',"Rumii ki picture ♡ "+p.n);
+  /* photo1.jpg, photo2.jpg ... isi folder mein rakhein */
+  const names=['jpg','jpeg','png','JPG'].map(x=>'photo'+p.n+'.'+x);const im=new Image();let k=0;
+  im.alt='Rumii ki tasveer '+p.n;im.onload=()=>ph.append(im);im.onerror=()=>{if(++k<names.length)im.src=names[k]};im.src=names[0];
+  f.append(ph);s.append(f,el('p','caption',p.cap))}
+ if(p.type==='final'){
+  const c=el('div','card');c.append(el('div','heart','♥'),el('h1','final','OUR SPECIAL DAY'),el('h2','','11 March 2027'),
+   el('p','','Happy Birthday, meri baby Rumii. Aaj hamara din hai, aur mera dil hamesha se aap ka. ♥️🫶🏻♾️'),el('p','','I love you, baby ♡ ♥️🫶🏻♾️'));
+  s.append(c,button('Dobara dekhein ↺',start));
+  burst('rain',140);const fw=()=>{if(i===PAGES.length-1){burst(pick(['heart','spark','flower']),45,R(60,cv.width-60),R(80,cv.height*.6));setTimeout(fw,1100)}};setTimeout(fw,500)
+ }else{
+  const labels=['Aik aur surprise 🎁','Aage chalein ♡','Yeh bhi kholo ✨'];
+  s.append(button(labels[i%3],()=>{next();burst(['heart','spark','flower'][i%3],70,cv.width/2,cv.height*.7)}),el('div','count',(i+1)+' / '+PAGES.length))}
+ app.append(s);scrollTo(0,0)
+}
+start();
+</script>
+</body>
+</html>
